@@ -21,6 +21,7 @@ import { DerivOptionsHome } from "@/components/home/DerivOptionsHome";
 import { HomeLiveTrading } from "@/components/home/HomeLiveTrading";
 import { HomeTradingPathways } from "@/components/home/HomeTradingPathways";
 import { HomeLiveSignalsShowcase } from "@/components/home/HomeLiveSignalsShowcase";
+import { HomeLanguageMarquee } from "@/components/home/HomeLanguageMarquee";
 import { FloatingWhatsAppSupport } from "@/components/support/FloatingWhatsAppSupport";
 
 import { Badge } from "@/components/ui/badge";
@@ -112,6 +113,8 @@ const HomeMockup = () => {
       </header>
 
       <main>
+        <HomeLanguageMarquee />
+
         <section className="relative overflow-hidden border-b border-border/50">
           <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-primary/15 blur-3xl animate-pulse" /><div className="pointer-events-none absolute -right-32 top-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl animate-pulse" /><div className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
           <div className="container relative mx-auto grid gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:py-20">

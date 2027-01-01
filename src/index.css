@@ -229,6 +229,44 @@
     to { opacity: 1; }
   }
 
+  @keyframes home-welcome-scroll {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  .home-welcome-track {
+    animation: home-welcome-scroll 32s linear infinite;
+    will-change: transform;
+  }
+
+  .home-welcome-track:hover {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-welcome-track {
+      animation: none;
+      transform: none;
+      width: 100%;
+    }
+
+    .home-welcome-group {
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-right: 0;
+    }
+
+    .home-welcome-group > span {
+      white-space: normal;
+      text-align: center;
+    }
+
+    .home-welcome-duplicate {
+      display: none;
+    }
+  }
+
   @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
