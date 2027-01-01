@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from "react";
 
+import { SubscriberToolsGate, useSubscriberToolsAccess } from "@/components/access/SubscriberToolsGate";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -93,6 +94,7 @@ export const ChartUpload = ({ isPremium = false }: ChartUploadProps) => {
   } | null>(null);
 
   const usageGate = useChartUsageGate();
+  const subscriberAccess = useSubscriberToolsAccess();
 
   // Fetch analysis history
   const { data: analysisHistory } = useQuery({
@@ -108,7 +110,7 @@ export const ChartUpload = ({ isPremium = false }: ChartUploadProps) => {
       if (error) throw error;
       return data;
     },
-    enabled: !!user,
+    enabled: !!user && subscriberAccess.allowed,
   });
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -166,6 +168,10 @@ export const ChartUpload = ({ isPremium = false }: ChartUploadProps) => {
   }, [user]);
 
   const checkLimits = (): boolean => {
+    if (!subscriberAccess.allowed) {
+      toast.error("An active paid subscription is required for AI chart uploads.");
+      return false;
+    }
     // Guests / visitors
     if (!user) {
       const guestCount = getGuestUploadCount();
@@ -304,6 +310,8 @@ export const ChartUpload = ({ isPremium = false }: ChartUploadProps) => {
     { code: "standard", name: "Standard", icon: Star, uploads: "100 charts / month", color: "text-purple-400", price: "$49/3mo" },
     { code: "vip", name: "VIP", icon: Crown, uploads: "10 charts / day", color: "text-amber-400", price: "$99/lifetime" },
   ];
+
+  if (!subscriberAccess.allowed) return <SubscriberToolsGate feature="AI Chart Analysis"><></></SubscriberToolsGate>;
 
   return (
     <>

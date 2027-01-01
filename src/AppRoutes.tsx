@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RequireSuperAdmin } from "@/components/admin/RequireSuperAdmin";
 import { AdminLogin } from "@/components/admin/AdminLogin";
+import { SubscriberToolsGate } from "@/components/access/SubscriberToolsGate";
 import { PaidRouteGuard } from "@/components/access/PaidRouteGuard";
 import { ReactNode } from "react";
 
@@ -452,7 +453,7 @@ export const AppRoutes = () => {
     <Route path="live" element={<LiveFeed />} />
     <Route path="flipping-challenges" element={<FlippingChallenges />} />
     <Route path="reset-password" element={<ResetPassword />} />
-    <Route path="sports-betting" element={<StoreRestrictedRoute><SportsBetting /></StoreRestrictedRoute>} />
+    <Route path="sports-betting" element={<StoreRestrictedRoute><SubscriberToolsGate feature="Sports Betting"><SportsBetting /></SubscriberToolsGate></StoreRestrictedRoute>} />
     <Route path="unsubscribe" element={<Unsubscribe />} />
     <Route path="trade/style/:styleId" element={<ErrorBoundary><Paid><StyleTrade /></Paid></ErrorBoundary>} />
     <Route path="blog" element={<Blog />} />

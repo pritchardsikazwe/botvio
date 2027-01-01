@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Restrict chart uploads and sports tools to active paid memberships; 23 tests pass, desktop/phone guest gates verified, four AI functions deployed and reject anonymous requests before AI work.
 - [x] Package Botvio APK/AAB version 1.1.0 code 2 using original ai.botvio.live key; verify signatures, API 36, bundle structure and bundled route restrictions; deliver private key and instructions. 15 tests pass; no orders.
 - [ ] Approve Botvio Google Play production release (blocked: complete content/navigation compliance review, configured/tested native billing or removal of purchase prompts, Play Console declarations/reviewer account and physical-device sign-in testing). Binary terminal and web checkout routes are blocked, but remaining promotional references make this an internal-testing candidate, not approval-ready.
 - [x] Add real Deriv tick view, charted RSI and clear strategy confirmation diagnostics; 12 strategy tests pass, signed-in tick/candle/expiry controls and phone layout verified without runtime errors or orders. NO TRADE and disabled automation safeguards retained.

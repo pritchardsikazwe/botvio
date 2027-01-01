@@ -1,13 +1,10 @@
+import { z } from "npm:zod@3.25.76";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { requireSubscriber } from "../_shared/subscriberAccess.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-// CORS - only allow botvio.live in production
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-  "Access-Control-Allow-Credentials": "true",
-};
+
 
 // Error codes for detailed logging
 const ERROR_CODES = {
@@ -46,6 +43,8 @@ async function logError(
   }
 }
 
+const RequestSchema = z.object({ imageUrl: z.string().url().max(10000000), symbol: z.string().max(100).optional(), timeframe: z.string().max(50).optional(), analysisType: z.enum(["full", "quick", "entry", "support_resistance"]).optional(), jobId: z.string().uuid().optional() });
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -59,8 +58,13 @@ serve(async (req) => {
   let isGuest = false;
 
   try {
+    const subscriberClient = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: req.headers.get("Authorization") || "" } }, auth: { persistSession: false } });
+    const subscriber = await requireSubscriber(subscriberClient, corsHeaders, false);
+    if (subscriber instanceof Response) return subscriber;
     const authHeader = req.headers.get("Authorization") || "";
-    const { imageUrl, symbol, timeframe, analysisType, jobId } = await req.json();
+    const parsedBody = RequestSchema.safeParse(await req.json().catch(() => null));
+    if (!parsedBody.success) return new Response(JSON.stringify({ error: "Invalid request", details: parsedBody.error.flatten().fieldErrors }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    const { imageUrl, symbol, timeframe, analysisType, jobId } = parsedBody.data;
 
     if (!imageUrl) {
       await logError(supabase, "analyze-chart", null, ERROR_CODES.MISSING_IMAGE, "Image URL required", null, 400);

@@ -1,9 +1,12 @@
+import { z } from "npm:zod@3.25.76";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { requireSubscriber } from "../_shared/subscriberAccess.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+
+
+const RequestSchema = z.object({ imageUrl: z.string().url().max(10000000).optional(), marketType: z.string().max(100).optional(), matchName: z.string().max(1000).optional(), league: z.string().max(300).optional() });
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -11,7 +14,12 @@ serve(async (req) => {
   }
 
   try {
-    const { imageUrl, marketType, matchName, league } = await req.json();
+    const subscriberClient = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: req.headers.get("Authorization") || "" } }, auth: { persistSession: false } });
+    const subscriber = await requireSubscriber(subscriberClient, corsHeaders, true);
+    if (subscriber instanceof Response) return subscriber;
+    const parsedBody = RequestSchema.safeParse(await req.json().catch(() => null));
+    if (!parsedBody.success) return new Response(JSON.stringify({ error: "Invalid request", details: parsedBody.error.flatten().fieldErrors }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    const { imageUrl, marketType, matchName, league } = parsedBody.data;
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY not configured");
 

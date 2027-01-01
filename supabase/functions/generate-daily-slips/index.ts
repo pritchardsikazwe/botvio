@@ -1,10 +1,10 @@
+import { z } from "npm:zod@3.25.76";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { requireSubscriber } from "../_shared/subscriberAccess.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+
 
 const FOOTBALL_API_KEY = Deno.env.get("FOOTBALL_DATA_API_KEY") || "";
 const BASE = "https://api.football-data.org/v4";
@@ -35,13 +35,20 @@ function buildFallbackPicks(matches: any[], size: number, slipType: string, mark
   return `${slipType === "single" ? "Single Bets" : "Combined Accumulator Slip"}\n\n${lines.join("\n\n")}\n\nTotal combined odds: Estimate varies by bookmaker.\nOverall slip confidence rating: Moderate\nRecommended stake: 1–2% of bankroll\nRisk assessment: Moderate`;
 }
 
+const RequestSchema = z.object({ slipSize: z.union([z.string().max(3), z.number().int().min(1).max(30)]).optional(), marketType: z.string().max(100).optional(), slipType: z.string().max(100).optional(), leagueFilter: z.string().max(500).optional(), dayRange: z.string().max(50).optional() });
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { slipSize, marketType, slipType, leagueFilter, dayRange } = await req.json();
+    const subscriberClient = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: req.headers.get("Authorization") || "" } }, auth: { persistSession: false } });
+    const subscriber = await requireSubscriber(subscriberClient, corsHeaders, true);
+    if (subscriber instanceof Response) return subscriber;
+    const parsedBody = RequestSchema.safeParse(await req.json().catch(() => null));
+    if (!parsedBody.success) return new Response(JSON.stringify({ error: "Invalid request", details: parsedBody.error.flatten().fieldErrors }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    const { slipSize, marketType, slipType, leagueFilter, dayRange } = parsedBody.data;
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY not configured");
 
