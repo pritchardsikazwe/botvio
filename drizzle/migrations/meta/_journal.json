@@ -232,6 +232,13 @@
       "when": 1793393078376,
       "tag": "0032_affiliate_code_generator_portable",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1798806290663,
+      "tag": "0033_require_signed_in_p2p_review_readers",
+      "breakpoints": true
     }
   ]
 }

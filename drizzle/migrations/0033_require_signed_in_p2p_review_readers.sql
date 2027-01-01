@@ -1,0 +1,2 @@
+ALTER POLICY "Anyone can view P2P reviews" ON public.p2p_reviews TO authenticated USING ((SELECT auth.uid()) IS NOT NULL);
+COMMENT ON POLICY "Anyone can view P2P reviews" ON public.p2p_reviews IS 'Intentionally shared reputation feedback for all signed-in members, confirmed by owner; anonymous access is not allowed.';

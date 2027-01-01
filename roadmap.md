@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Add a one-time 2027 homepage greeting with the robot-upgrade announcement and subscription link; three tests and desktop/phone navigation checks pass.
+- [x] Resolve the flagged P2P review read policy: owner confirmed shared reputation feedback for signed-in members; explicit identity predicate applied and verified, finding marked fixed.
 - [x] Restrict chart uploads and sports tools to active paid memberships; 23 tests pass, desktop/phone guest gates verified, four AI functions deployed and reject anonymous requests before AI work.
 - [x] Package Botvio APK/AAB version 1.1.0 code 2 using original ai.botvio.live key; verify signatures, API 36, bundle structure and bundled route restrictions; deliver private key and instructions. 15 tests pass; no orders.
 - [ ] Approve Botvio Google Play production release (blocked: complete content/navigation compliance review, configured/tested native billing or removal of purchase prompts, Play Console declarations/reviewer account and physical-device sign-in testing). Binary terminal and web checkout routes are blocked, but remaining promotional references make this an internal-testing candidate, not approval-ready.
