@@ -8161,6 +8161,10 @@ export type Database = {
       is_owner: { Args: { record_user_id: string }; Returns: boolean }
       is_provider_owner: { Args: { provider_id: string }; Returns: boolean }
       is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_valid_referral_click: {
+        Args: { _code: string; _referrer: string }
+        Returns: boolean
+      }
       move_to_dlq: {
         Args: {
           dlq_name: string
