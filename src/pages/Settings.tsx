@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Header } from "@/components/trading/Header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DerivDiagnosticsPanel } from "@/components/trading/DerivDiagnosticsPanel";
+import { ChangePasswordForm } from "@/components/auth/ChangePasswordForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -359,9 +360,7 @@ const Settings = () => {
                 <div className="p-4 rounded-lg bg-muted/50">
                   <p className="font-medium mb-1">Password</p>
                   <p className="text-sm text-muted-foreground mb-3">Change your account password</p>
-                  <Button variant="outline" size="sm" disabled>
-                    Change Password (Coming Soon)
-                  </Button>
+                  <ChangePasswordForm />
                 </div>
                 <Separator />
                 <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/20">

@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Implement account password changes with Cloud-enforced current-password verification; eight tests and isolated desktop/phone form checks pass. Real account password changes not exercised because no requesting-user preview account is available.
 - [x] Add the uploaded neon Weltrade/Deriv live-signals homepage section with real saved signals and Deriv prices; four tests and desktop/phone checks pass, with truthful empty states.
 - [x] Resolve chart_limit_settings public-read policies: anonymous reads revoked, signed-in member reads retained, guest settings requests disabled and policy/grants verified.
 - [x] Add a one-time 2027 homepage greeting with the robot-upgrade announcement and subscription link; three tests and desktop/phone navigation checks pass.
