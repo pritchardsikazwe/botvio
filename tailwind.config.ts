@@ -39,6 +39,14 @@ export default {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
         },
+        weltrade: {
+          DEFAULT: "hsl(var(--weltrade))",
+          foreground: "hsl(var(--weltrade-foreground))",
+        },
+        deriv: {
+          DEFAULT: "hsl(var(--deriv))",
+          foreground: "hsl(var(--deriv-foreground))",
+        },
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",

@@ -239,6 +239,13 @@
       "when": 1798806290663,
       "tag": "0033_require_signed_in_p2p_review_readers",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798810788184,
+      "tag": "0034_restrict_chart_limit_settings_to_members",
+      "breakpoints": true
     }
   ]
 }

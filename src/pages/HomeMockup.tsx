@@ -20,6 +20,7 @@ import { BotvioPricingSection } from "@/components/home/BotvioPricingSection";
 import { DerivOptionsHome } from "@/components/home/DerivOptionsHome";
 import { HomeLiveTrading } from "@/components/home/HomeLiveTrading";
 import { HomeTradingPathways } from "@/components/home/HomeTradingPathways";
+import { HomeLiveSignalsShowcase } from "@/components/home/HomeLiveSignalsShowcase";
 import { FloatingWhatsAppSupport } from "@/components/support/FloatingWhatsAppSupport";
 
 import { Badge } from "@/components/ui/badge";
@@ -207,6 +208,8 @@ const HomeMockup = () => {
         </section>
 
         <section data-reveal="capabilities" className={`container mx-auto px-4 py-12 sm:py-16 transition-all duration-700 ${visibleSections.capabilities ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}><div className="mx-auto max-w-2xl text-center"><Badge variant="outline" className="mb-3 border-primary/30 text-primary">ONE WORKFLOW</Badge><h2 className="text-3xl font-black sm:text-4xl">From market research to action</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">Start with information. Validate the setup. Then choose the trading workflow that fits you.</p></div><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{capabilities.map(({icon: Icon,title,text,to}) => <Link key={title} to={to} className="group rounded-2xl border border-border/60 bg-card/60 p-5 transition hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl"><div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" /></div><h3 className="text-base font-bold">{title}</h3><p className="mt-2 min-h-10 text-xs leading-5 text-muted-foreground">{text}</p><span className="mt-4 inline-flex items-center text-xs font-bold text-primary">Explore <ArrowRight className="ml-1 h-3 w-3 transition group-hover:translate-x-1" /></span></Link>)}</div></section>
+
+        <HomeLiveSignalsShowcase onCreateAccount={start} />
 
         <HomeTradingPathways />
 

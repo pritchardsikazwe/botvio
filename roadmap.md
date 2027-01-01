@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Add the uploaded neon Weltrade/Deriv live-signals homepage section with real saved signals and Deriv prices; four tests and desktop/phone checks pass, with truthful empty states.
+- [x] Resolve chart_limit_settings public-read policies: anonymous reads revoked, signed-in member reads retained, guest settings requests disabled and policy/grants verified.
 - [x] Add a one-time 2027 homepage greeting with the robot-upgrade announcement and subscription link; three tests and desktop/phone navigation checks pass.
 - [x] Resolve the flagged P2P review read policy: owner confirmed shared reputation feedback for signed-in members; explicit identity predicate applied and verified, finding marked fixed.
 - [x] Restrict chart uploads and sports tools to active paid memberships; 23 tests pass, desktop/phone guest gates verified, four AI functions deployed and reject anonymous requests before AI work.

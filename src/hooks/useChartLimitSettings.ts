@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 
 export interface ChartLimitSettings {
   id: string;
@@ -25,8 +26,9 @@ export const DEFAULT_CHART_LIMITS: Omit<ChartLimitSettings, "id" | "updated_at" 
 };
 
 export function useChartLimitSettings() {
+  const { user } = useAuth();
   return useQuery({
-    queryKey: ["chart-limit-settings"],
+    queryKey: ["chart-limit-settings", user?.id],
     queryFn: async (): Promise<ChartLimitSettings | null> => {
       const { data, error } = await supabase
         .from("chart_limit_settings" as any)
@@ -37,6 +39,7 @@ export function useChartLimitSettings() {
       return (data as unknown) as ChartLimitSettings | null;
     },
     staleTime: 60_000,
+    enabled: !!user,
   });
 }
 

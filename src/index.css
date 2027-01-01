@@ -34,6 +34,11 @@
     --warning: 35 95% 55%;
     --warning-foreground: 220 20% 6%;
 
+    --weltrade: 205 100% 55%;
+    --weltrade-foreground: 0 0% 100%;
+    --deriv: 0 90% 55%;
+    --deriv-foreground: 0 0% 100%;
+
     --border: 220 15% 18%;
     --input: 220 15% 15%;
     --ring: 45 100% 51%;
