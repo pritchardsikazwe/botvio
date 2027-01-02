@@ -29,7 +29,7 @@ const AdminNewSignup = ({ newUserEmail, newUserId, signupDate }: AdminNewSignupP
 export const template = {
   component: AdminNewSignup,
   subject: (data: Record<string, any>) => `New Botvio signup: ${data.newUserEmail || 'new user'}`,
-  to: 'sifotech@gmail.com',
+  to: 'pritchardsikazwe@gmail.com',
   displayName: 'Admin new signup alert',
   previewData: { newUserEmail: 'new-user@example.com', newUserId: 'user-id', signupDate: 'Nov 4, 2026' },
 } satisfies TemplateEntry
